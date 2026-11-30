@@ -72,6 +72,7 @@ const fakeUsers = new FakeUsers();
 // http://127.0.0.1:5001/wow-we-won/africa-south1/createMayvilleDraw?minute=20&hour=13&date=28&month=11&year=2026
 // http://127.0.0.1:5001/wow-we-won/africa-south1/convertToCompetitions
 // http://127.0.0.1:5001/wow-we-won/africa-south1/createFakeActivationRequests
+// http://127.0.0.1:5001/wow-we-won/africa-south1/removeActivationRequestsOnAllGroups?townOrInstitutionNo=7
 
 // https://createsupportedlocations-nhbcmt2z5a-bq.a.run.app
 // https://createfakeusers-nhbcmt2z5a-bq.a.run.app
@@ -144,6 +145,33 @@ export const saveHostingAreas = onRequest(
 
         // Send back a message that we"ve successfully written to the db.
         res.json({ result: `All Hosting Areas Are Saved.` });
+    });
+// http://127.0.0.1:5001/wow-we-won/africa-south1/removeActivationRequestsOnAllGroups?townOrInstitutionNo=7
+export const removeActivationRequestsOnAllGroups = onRequest({
+    region: "africa-south1"
+},
+    async (req, res) => {
+
+
+        // const hostIndex = parseInt(req.query.townOrInstitutionNo);
+
+        getFirestore().collection("groups")
+            .where("groupArea.townOrInstitutionFK", "==", req.query.townOrInstitutionNo)
+            .where("activationRequest", "!=", null)
+            .onSnapshot(async (groupsSnapshot) => {
+                log(`# No of groups ${groupsSnapshot.size}`);
+                if (groupsSnapshot.size > 0) {
+                    const batch = getFirestore().batch();
+                    groupsSnapshot.docs.map(async (groupDoc) => {
+                        batch.update(groupDoc.ref, { activationRequest: null });
+                        log(`# updated group ${groupDoc.id}`);
+
+                    });
+                    await batch.commit();
+                }
+            });
+        // Send back a message that we"ve successfully written to the db.
+        res.json({ result: `Some Groups' Activation Requests Map Are Removed.` });
     });
 
 export const convertToCompetitions =
