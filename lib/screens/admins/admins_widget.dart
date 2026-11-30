@@ -176,7 +176,7 @@ class AdminsWidgetState extends State<AdminsWidget> {
                 }),
               );
             } else if (snapshot.hasError) {
-              debug.log('Error Groups Data');
+              // debug.log('Error Groups Data');
               return getCircularProgressBar();
             } else {
               return getCircularProgressBar();

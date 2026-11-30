@@ -104,9 +104,10 @@ class VouchersWidget extends StatelessWidget {
                     },
                   );
                 } else if (snapshot.hasError) {
+                  /*
                   debug.log(
                     "Error Fetching Supported Town Or Institution Data - ${snapshot.error}",
-                  );
+                  ); */
                   return getCircularProgressBar();
                 } else {
                   return getCircularProgressBar();
@@ -137,7 +138,7 @@ class VouchersWidget extends StatelessWidget {
                   ),
                 );
               } else if (snapshot.hasError) {
-                print('Error Activation Request Data ${snapshot.error}');
+                // print('Error Activation Request Data ${snapshot.error}');
                 return getCircularProgressBar();
               } else {
                 return getCircularProgressBar();

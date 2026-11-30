@@ -393,6 +393,7 @@ class SingleGroupWidgetState extends State<SingleGroupWidget> {
           groupController.setNewActivationRequestVoucherGroupCreatorImageURL(
             widget.competitorsGroup.groupCreatorImageURL,
           );
+
           Get.to(() => ActivationRequestWidget(group: widget.competitorsGroup));
         }),
         child: const CircleAvatar(radius: 7, backgroundColor: Colors.grey),

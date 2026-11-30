@@ -350,7 +350,6 @@ class AdminRegistrationWidget extends StatelessWidget {
                                 ),
                                 child: InkWell(
                                   onTap: () async {
-                                    debug.log('clicked...');
                                     adminController.setNewAdminPassword(
                                       passwordEditingController.text,
                                     );

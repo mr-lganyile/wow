@@ -163,47 +163,53 @@ class ActivationRequestWidget extends StatelessWidget {
                     Row(
                       children: [
                         Expanded(
-                          child: RadioListTile(
-                            title: Text(
-                              voucherType[0],
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: MyApplication.storesTextColor,
+                          child: Material(
+                            type: MaterialType.transparency,
+                            child: RadioListTile(
+                              title: Text(
+                                voucherType[0],
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: MyApplication.storesTextColor,
+                                ),
                               ),
+                              value: voucherType[0],
+                              groupValue: Converter.toVoucherAsString(
+                                groupController.newActivationRequestVoucherType,
+                              ),
+                              onChanged: (newValue) {
+                                groupController
+                                    .setNewActivationRequestVoucherType(
+                                      newValue as String,
+                                    );
+                              },
                             ),
-                            value: voucherType[0],
-                            groupValue: Converter.toVoucherAsString(
-                              groupController.newActivationRequestVoucherType,
-                            ),
-                            onChanged: (newValue) {
-                              groupController
-                                  .setNewActivationRequestVoucherType(
-                                    newValue as String,
-                                  );
-                            },
                           ),
                         ),
                         Expanded(
-                          child: RadioListTile(
-                            title: Text(
-                              voucherType[4],
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: MyApplication.storesTextColor,
+                          child: Material(
+                            type: MaterialType.transparency,
+                            child: RadioListTile(
+                              title: Text(
+                                voucherType[4],
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: MyApplication.storesTextColor,
+                                ),
                               ),
+                              value: voucherType[4],
+                              groupValue: Converter.toVoucherAsString(
+                                groupController.newActivationRequestVoucherType,
+                              ),
+                              onChanged: (newValue) {
+                                groupController
+                                    .setNewActivationRequestVoucherType(
+                                      newValue as String,
+                                    );
+                              },
                             ),
-                            value: voucherType[4],
-                            groupValue: Converter.toVoucherAsString(
-                              groupController.newActivationRequestVoucherType,
-                            ),
-                            onChanged: (newValue) {
-                              groupController
-                                  .setNewActivationRequestVoucherType(
-                                    newValue as String,
-                                  );
-                            },
                           ),
                         ),
                       ],
@@ -211,69 +217,78 @@ class ActivationRequestWidget extends StatelessWidget {
                     Row(
                       children: [
                         Expanded(
-                          child: RadioListTile(
-                            title: Text(
-                              voucherType[2],
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: MyApplication.storesTextColor,
+                          child: Material(
+                            type: MaterialType.transparency,
+                            child: RadioListTile(
+                              title: Text(
+                                voucherType[2],
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: MyApplication.storesTextColor,
+                                ),
                               ),
+                              value: voucherType[2],
+                              groupValue: Converter.toVoucherAsString(
+                                groupController.newActivationRequestVoucherType,
+                              ),
+                              onChanged: (newValue) {
+                                groupController
+                                    .setNewActivationRequestVoucherType(
+                                      newValue as String,
+                                    );
+                              },
                             ),
-                            value: voucherType[2],
-                            groupValue: Converter.toVoucherAsString(
-                              groupController.newActivationRequestVoucherType,
-                            ),
-                            onChanged: (newValue) {
-                              groupController
-                                  .setNewActivationRequestVoucherType(
-                                    newValue as String,
-                                  );
-                            },
                           ),
                         ),
                         Expanded(
-                          child: RadioListTile(
-                            title: Text(
-                              voucherType[3],
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: MyApplication.storesTextColor,
+                          child: Material(
+                            type: MaterialType.transparency,
+                            child: RadioListTile(
+                              title: Text(
+                                voucherType[3],
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: MyApplication.storesTextColor,
+                                ),
                               ),
+                              value: voucherType[3],
+                              groupValue: Converter.toVoucherAsString(
+                                groupController.newActivationRequestVoucherType,
+                              ),
+                              onChanged: (newValue) {
+                                groupController
+                                    .setNewActivationRequestVoucherType(
+                                      newValue as String,
+                                    );
+                              },
                             ),
-                            value: voucherType[3],
-                            groupValue: Converter.toVoucherAsString(
-                              groupController.newActivationRequestVoucherType,
-                            ),
-                            onChanged: (newValue) {
-                              groupController
-                                  .setNewActivationRequestVoucherType(
-                                    newValue as String,
-                                  );
-                            },
                           ),
                         ),
                       ],
                     ),
-                    RadioListTile(
-                      title: Text(
-                        voucherType[1],
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: MyApplication.storesTextColor,
+                    Material(
+                      type: MaterialType.transparency,
+                      child: RadioListTile(
+                        title: Text(
+                          voucherType[1],
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: MyApplication.storesTextColor,
+                          ),
                         ),
+                        value: voucherType[1],
+                        groupValue: Converter.toVoucherAsString(
+                          groupController.newActivationRequestVoucherType,
+                        ),
+                        onChanged: (newValue) {
+                          groupController.setNewActivationRequestVoucherType(
+                            newValue as String,
+                          );
+                        },
                       ),
-                      value: voucherType[1],
-                      groupValue: Converter.toVoucherAsString(
-                        groupController.newActivationRequestVoucherType,
-                      ),
-                      onChanged: (newValue) {
-                        groupController.setNewActivationRequestVoucherType(
-                          newValue as String,
-                        );
-                      },
                     ),
                   ],
                 );
@@ -318,7 +333,21 @@ class ActivationRequestWidget extends StatelessWidget {
                 // Proceed Button
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: proceedButton(),
+                  child: Builder(
+                    builder: (context) {
+                      return GetBuilder<GroupController>(
+                        builder: (_) {
+                          return groupController.showProgressBar
+                              ? Center(
+                                  child: CircularProgressIndicator(
+                                    color: MyApplication.logoColor2,
+                                  ),
+                                )
+                              : proceedButton();
+                        },
+                      );
+                    },
+                  ),
                 ),
               ],
             ),
@@ -346,7 +375,6 @@ class ActivationRequestWidget extends StatelessWidget {
                   voucherCodeEditingController.text,
                   group.groupCreatorPhoneNumber,
                 );
-            groupController.setShowProgressIndicator(false);
 
             activationRequestSavingStatus.then((status) {
               if (status == ActivationRequestSavingStatus.voucherNotProvided) {
@@ -358,12 +386,19 @@ class ActivationRequestWidget extends StatelessWidget {
                   ActivationRequestSavingStatus.groupNotSpecified) {
                 getSnapbar('Error', 'Group Not Picked.');
               } else {
-                getSnapbar('Sent', 'Voucher Sent Successfully.');
+                getSnapbar(
+                  'Sent',
+                  'Voucher Sent Successfully.',
+                  icon: Icon(Icons.save_alt),
+                  borderColor: MyApplication.logoColor1,
+                );
+
                 groupController.setNewActivationRequestVoucherGroupId(null);
                 groupController
                     .setNewActivationRequestVoucherGroupCreatorImageURL(null);
                 Get.close(1);
               }
+              groupController.setShowProgressIndicator(false);
             });
           },
           child: const Center(

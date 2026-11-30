@@ -88,7 +88,7 @@ class _StartScreenState extends State<StartScreen>
               );
             },
           ),
-          /*
+
           ListTile(
             leading: Icon(Icons.admin_panel_settings, size: listTilesIconSize),
             iconColor: MyApplication.logoColor1,
@@ -96,7 +96,7 @@ class _StartScreenState extends State<StartScreen>
             title: Text('Admin', style: TextStyle(fontSize: listTilesFontSize)),
             onTap: () => Get.to(() => AdminEntranceWidget()),
           ),
-          
+          /*
           ListTile(
             leading: Icon(Icons.group, size: listTilesIconSize),
             iconColor: MyApplication.logoColor1,
@@ -140,6 +140,7 @@ class _StartScreenState extends State<StartScreen>
                 onTap: () {
                   if (getCurrentlyLoggenInUser() != null) {
                     logoutUser();
+                    sharedResourcesController.setShowSigninProgressBar(false);
                     getSnapbar(
                       'Notification',
                       'You Have Logged Out Successfully.',

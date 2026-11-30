@@ -63,16 +63,17 @@ class RecruitmentWidgetState extends State<RecruitmentWidget> {
                     ),
                     builder: (context, snapshot) {
                       if (snapshot.hasData) {
-                        debug.log(entries[index].key.split(' ')[0]);
+                        // debug.log(entries[index].key.split(' ')[0]);
                         Group group = Group.fromJson(snapshot.data);
                         return RecruitmentHelperWidget(
                           group: group,
                           activationRequestStateColor: entries[index].value,
                         );
                       } else if (snapshot.hasError) {
+                        /*
                         debug.log(
                           'Error Loading Group Data: ${snapshot.error}',
-                        );
+                        ); */
                         return getCircularProgressBar();
                       } else {
                         return getCircularProgressBar();
@@ -82,7 +83,7 @@ class RecruitmentWidgetState extends State<RecruitmentWidget> {
                 }),
               );
             } else if (snapshot.hasError) {
-              debug.log('Error Money Bag Data ${snapshot.error}');
+              // debug.log('Error Money Bag Data ${snapshot.error}');
               return getCircularProgressBar();
             } else {
               return getCircularProgressBar();
