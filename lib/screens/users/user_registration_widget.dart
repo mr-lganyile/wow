@@ -454,13 +454,30 @@ class UserRegistrationState extends State<UserRegistrationWidget> {
                                         "Error",
                                         "Ensure A Phone Number Is Entered.",
                                       );
+                                    } else if (phoneNumberEditingController.text
+                                        .startsWith('0')) {
+                                      getSnapbar(
+                                        "Error",
+                                        "Do Not Include The First Zero, '+27' Is Already Entered For You.",
+                                      );
+                                    } else if (!(phoneNumberEditingController
+                                            .text
+                                            .startsWith('6') ||
+                                        phoneNumberEditingController.text
+                                            .startsWith('7') ||
+                                        phoneNumberEditingController.text
+                                            .startsWith('8'))) {
+                                      getSnapbar(
+                                        "Error",
+                                        "South African Phone Numbers Start With +276, +277 or +278.",
+                                      );
                                     } else if (phoneNumberEditingController
                                             .text
                                             .length !=
                                         9) {
                                       getSnapbar(
                                         "Error",
-                                        "Ensure A 10 Digit Phone Number Is Entered.",
+                                        "Enter A South African Phone Number.",
                                       );
                                     } else if (usernameEditingController
                                         .text
@@ -469,19 +486,19 @@ class UserRegistrationState extends State<UserRegistrationWidget> {
                                         "Error",
                                         "Ensure A Username Is Entered.",
                                       );
-                                    } else if (passwordEditingController
-                                        .text
-                                        .isEmpty) {
-                                      getSnapbar(
-                                        "Error",
-                                        "Ensure A Password Is Entered.",
-                                      );
                                     } else if (userController
                                         .newUserImageURL!
                                         .isEmpty) {
                                       getSnapbar(
                                         "Error",
                                         "Ensure Your Image Is Picked/Captured.",
+                                      );
+                                    } else if (passwordEditingController
+                                        .text
+                                        .isEmpty) {
+                                      getSnapbar(
+                                        "Error",
+                                        "Ensure A Password Is Entered.",
                                       );
                                     }
                                     // Create User Now
@@ -502,9 +519,13 @@ class UserRegistrationState extends State<UserRegistrationWidget> {
                                         'User Validated From UserRegistrationScreen 2',
                                       );*/
 
+                                      String phoneNumber =
+                                          '+27${phoneNumberEditingController.text.substring(1)}';
+
                                       await auth.verifyPhoneNumber(
                                         phoneNumber:
-                                            '+27${phoneNumberEditingController.text}',
+                                            //'+27${phoneNumberEditingController.text}',
+                                            phoneNumber,
                                         verificationCompleted:
                                             (
                                               PhoneAuthCredential credential,

@@ -3,6 +3,9 @@
 import 'dart:io';
 import 'dart:developer' as debug;
 
+import 'package:flutter/material.dart';
+
+import '../main.dart';
 import '/models/users/user.dart';
 
 import '../models/competitions/activation_request.dart';
@@ -123,6 +126,24 @@ class GroupController extends GetxController {
   late Rx<String> _member2Username = Rx('');
   String get member2Username => _member2Username.value;
 
+  late Rx<File?> _member3ProfileImageFile;
+  File? get member3ProfileImageFile => _member3ProfileImageFile.value;
+  late Rx<String> _member3ImageURL = Rx('');
+  String get member3ImageURL => _member3ImageURL.value;
+  late Rx<String> _member3PhoneNumber = Rx('');
+  String get member3PhoneNumber => _member3PhoneNumber.value;
+  late Rx<String> _member3Username = Rx('');
+  String get member3Username => _member3Username.value;
+
+  late Rx<File?> _member4ProfileImageFile;
+  File? get member4ProfileImageFile => _member4ProfileImageFile.value;
+  late Rx<String> _member4ImageURL = Rx('');
+  String get member4ImageURL => _member4ImageURL.value;
+  late Rx<String> _member4PhoneNumber = Rx('');
+  String get member4PhoneNumber => _member4PhoneNumber.value;
+  late Rx<String> _member4Username = Rx('');
+  String get member4Username => _member4Username.value;
+
   late Rx<File?> _leaderProfileImageFile = Rx(null);
   File? get leaderProfileImageFile => _leaderProfileImageFile.value;
   late Rx<String> _leaderImageURL = Rx('');
@@ -223,7 +244,7 @@ class GroupController extends GetxController {
     _member2ImageURL = Rx('');
     _member2PhoneNumber = Rx('');
     _member2Username = Rx('');
-    /*
+
     _member3ProfileImageFile = Rx(null);
     _member3ImageURL = Rx('');
     _member3PhoneNumber = Rx('');
@@ -232,7 +253,7 @@ class GroupController extends GetxController {
     _member4ProfileImageFile = Rx(null);
     _member4ImageURL = Rx('');
     _member4PhoneNumber = Rx('');
-    _member4Username = Rx('');*/
+    _member4Username = Rx('');
 
     _leaderProfileImageFile = Rx(null);
     _leaderImageURL = Rx('');
@@ -282,6 +303,30 @@ class GroupController extends GetxController {
             _member2ImageURL = Rx<String>(
               await uploadResource(
                 _member2ProfileImageFile.value!,
+                '/$host/group_members/${groupDocumentReference.id}/profile_images/$phoneNumber',
+              ),
+            );
+
+            break;
+          case 3:
+            _member3ProfileImageFile = Rx<File?>(File(pickedImageFile.path));
+            _member3PhoneNumber = Rx<String>(phoneNumber);
+            _member3Username = Rx<String>(username);
+            _member3ImageURL = Rx<String>(
+              await uploadResource(
+                _member3ProfileImageFile.value!,
+                '/$host/group_members/${groupDocumentReference.id}/profile_images/$phoneNumber',
+              ),
+            );
+
+            break;
+          case 4:
+            _member4ProfileImageFile = Rx<File?>(File(pickedImageFile.path));
+            _member4PhoneNumber = Rx<String>(phoneNumber);
+            _member4Username = Rx<String>(username);
+            _member4ImageURL = Rx<String>(
+              await uploadResource(
+                _member4ProfileImageFile.value!,
                 '/$host/group_members/${groupDocumentReference.id}/profile_images/$phoneNumber',
               ),
             );
@@ -351,6 +396,29 @@ class GroupController extends GetxController {
             _member2ImageURL = Rx<String>(
               await uploadResource(
                 _member2ProfileImageFile.value!,
+                '/$host/group_members/${groupDocumentReference.id}/profile_images/$phoneNumber',
+              ),
+            );
+            break;
+          case 3:
+            _member3ProfileImageFile = Rx<File?>(File(pickedImageFile.path));
+            _member3PhoneNumber = Rx<String>(phoneNumber);
+            _member3Username = Rx<String>(username);
+            _member3ImageURL = Rx<String>(
+              await uploadResource(
+                _member3ProfileImageFile.value!,
+                '/$host/group_members/${groupDocumentReference.id}/profile_images/$phoneNumber',
+              ),
+            );
+
+            break;
+          case 4:
+            _member4ProfileImageFile = Rx<File?>(File(pickedImageFile.path));
+            _member4PhoneNumber = Rx<String>(phoneNumber);
+            _member4Username = Rx<String>(username);
+            _member4ImageURL = Rx<String>(
+              await uploadResource(
+                _member4ProfileImageFile.value!,
                 '/$host/group_members/${groupDocumentReference.id}/profile_images/$phoneNumber',
               ),
             );
@@ -509,17 +577,17 @@ class GroupController extends GetxController {
             _member2ImageURL.value.isNotEmpty &&
             _member2PhoneNumber.value.isNotEmpty &&
             _member2Username.value.isNotEmpty;
-      /*
+
       case 3:
         return member3ProfileImageFile != null &&
-            _member3ImageURL.value != null &&
-            _member3PhoneNumber.value != null &&
-            _member3Username.value != null;
+            _member3ImageURL.value.isNotEmpty &&
+            _member3PhoneNumber.value.isNotEmpty &&
+            _member3Username.value.isNotEmpty;
       case 4:
         return member4ProfileImageFile != null &&
-            _member4ImageURL.value != null &&
-            _member4PhoneNumber.value != null &&
-            _member4Username.value != null;*/
+            _member4ImageURL.value.isNotEmpty &&
+            _member4PhoneNumber.value.isNotEmpty &&
+            _member4Username.value.isNotEmpty;
       default:
         return leaderProfileImageFile != null &&
             _leaderImageURL.isNotEmpty &&
@@ -549,18 +617,18 @@ class GroupController extends GetxController {
         member2ProfileImageFile != null) {
       count++;
     }
-    /*
-    if (member3PhoneNumber != null &&
-        member3Username != null &&
+
+    if (member3PhoneNumber.isNotEmpty &&
+        member3Username.isNotEmpty &&
         member3ProfileImageFile != null) {
       count++;
     }
 
-    if (member4PhoneNumber != null &&
-        member4Username != null &&
+    if (member4PhoneNumber.isNotEmpty &&
+        member4Username.isNotEmpty &&
         member4ProfileImageFile != null) {
       count++;
-    } */
+    }
 
     return count;
   }
@@ -576,6 +644,17 @@ class GroupController extends GetxController {
       return isValidPhoneNumber(leaderPhoneNumber) &&
           isValidPhoneNumber(member1PhoneNumber) &&
           isValidPhoneNumber(member2PhoneNumber);
+    } else if (countMembers() == 4) {
+      return isValidPhoneNumber(leaderPhoneNumber) &&
+          isValidPhoneNumber(member1PhoneNumber) &&
+          isValidPhoneNumber(member2PhoneNumber) &&
+          isValidPhoneNumber(member3PhoneNumber);
+    } else if (countMembers() == 5) {
+      return isValidPhoneNumber(leaderPhoneNumber) &&
+          isValidPhoneNumber(member1PhoneNumber) &&
+          isValidPhoneNumber(member2PhoneNumber) &&
+          isValidPhoneNumber(member3PhoneNumber) &&
+          isValidPhoneNumber(member4PhoneNumber);
     } else {
       return false;
     }
@@ -625,7 +704,7 @@ class GroupController extends GetxController {
             .replaceAll('%2B', '+'),
       );
     }
-    /*
+
     if (_member3ImageURL.value.contains('/o/') &&
         _member3ImageURL.value.contains('?')) {
       _member3ImageURL = Rx(
@@ -638,7 +717,7 @@ class GroupController extends GetxController {
             .replaceAll('%20', ' ')
             .replaceAll('%2B', '+'),
       );
-    }  
+    }
 
     if (_member4ImageURL.value.contains('/o/') &&
         _member4ImageURL.value.contains('?')) {
@@ -652,7 +731,7 @@ class GroupController extends GetxController {
             .replaceAll('%20', ' ')
             .replaceAll('%2B', '+'),
       );
-    } */
+    }
 
     if (_groupImageURL.value!.contains('/o/') &&
         _groupImageURL.value!.contains('?')) {
@@ -674,7 +753,8 @@ class GroupController extends GetxController {
         _groupImageURL.value != null &&
         _groupName.value != null) {
       if (!allValidPhoneNumbers()) {
-        Get.snackbar('Error', 'Invalid Phone Number Entered.');
+        getSnapbar('Error', 'Invalid Phone Number Entered.');
+        setShowProgressIndicator(false);
         return GroupSavingStatus.incorrectData;
       }
 
@@ -688,17 +768,27 @@ class GroupController extends GetxController {
 
           if (hasMember(2)) {
             members.add(_member2PhoneNumber.value);
+            if (hasMember(3)) {
+              members.add(_member3PhoneNumber.value);
+              if (hasMember(4)) {
+                members.add(_member4PhoneNumber.value);
+                return createGroupHelper(members);
+              }
+              return createGroupHelper(members);
+            }
             return createGroupHelper(members);
           }
           return createGroupHelper(members);
         }
         return createGroupHelper(members);
       } else {
-        Get.snackbar('Error', 'Group Has No Members.');
+        getSnapbar('Error', 'Group Has No Members.');
+        setShowProgressIndicator(false);
         return GroupSavingStatus.incompleteData;
       }
     } else {
-      Get.snackbar('Error', 'Group Info Is Missing .');
+      getSnapbar('Error', 'Group Info Is Missing .');
+      setShowProgressIndicator(false);
       return GroupSavingStatus.incompleteData;
     }
   }
@@ -794,7 +884,26 @@ class GroupController extends GetxController {
       );
     }
 
-    Get.snackbar('Group Status', 'Saved Group Successfully .');
+    if (hasMember(3)) {
+      await uploadResource(
+        member3ProfileImageFile!,
+        '$host/group_members/${groupDocumentReference.id}/profile_images/$_member3PhoneNumber',
+      );
+    }
+
+    if (hasMember(4)) {
+      await uploadResource(
+        member4ProfileImageFile!,
+        '$host/group_members/${groupDocumentReference.id}/profile_images/$_member4PhoneNumber',
+      );
+    }
+
+    getSnapbar(
+      'Group Status',
+      'Group Saved Successfully .',
+      icon: Icon(Icons.save_alt),
+      borderColor: MyApplication.logoColor1,
+    );
 
     return GroupSavingStatus.saved;
   }
@@ -921,7 +1030,7 @@ class GroupController extends GetxController {
         .map(
           (snapshot) => snapshot.docs.map((doc) {
             Group group = Group.fromJson(doc.data());
-            return group.groupCreatorPhoneNumber + ' ' + group.groupId;
+            return '${group.groupCreatorPhoneNumber} ${group.groupId}';
           }).toList(),
         );
 

@@ -202,12 +202,13 @@ class SingleMemberFormWidgetState extends State<SingleMemberFormWidget> {
                   );
           },
         );
-      /*
+
       case 3:
-        return GetBuilder<GroupController>(builder: (_) {
-          return groupController.member3ImageURL.isEmpty
-              ? const SizedBox.shrink()
-              : /*CircleAvatar(
+        return GetBuilder<GroupController>(
+          builder: (_) {
+            return groupController.member3ImageURL.isEmpty
+                ? const SizedBox.shrink()
+                : /*CircleAvatar(
                   radius: MediaQuery.of(context).size.width / 8,
                   child: Container(
                     decoration: BoxDecoration(
@@ -216,36 +217,37 @@ class SingleMemberFormWidgetState extends State<SingleMemberFormWidget> {
                             image:
                                 NetworkImage(groupController.member3ImageURL))),
                   ),
-                ); */
-              CachedNetworkImage(
-                  key: UniqueKey(),
-                  fit: BoxFit.cover,
-                  imageUrl: groupController.member3ImageURL,
-                  fadeOutCurve: Curves.easeOutExpo,
-                  imageBuilder: (c, provider) {
-                    return CircleAvatar(
-                      radius: MediaQuery.of(context).size.width / 8,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          image: DecorationImage(image: provider),
+                ); */ CachedNetworkImage(
+                    key: UniqueKey(),
+                    fit: BoxFit.cover,
+                    imageUrl: groupController.member3ImageURL,
+                    fadeOutCurve: Curves.easeOutExpo,
+                    imageBuilder: (c, provider) {
+                      return CircleAvatar(
+                        radius: MediaQuery.of(context).size.width / 8,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            image: DecorationImage(image: provider),
+                          ),
                         ),
-                      ),
-                    );
-                  },
-                  placeholder: (c, s) {
-                    return getCircularProgressBar();
-                  },
-                  errorWidget: (c, s, d) {
-                    return getCircularProgressBar();
-                  },
-                );
-        });
+                      );
+                    },
+                    placeholder: (c, s) {
+                      return getCircularProgressBar();
+                    },
+                    errorWidget: (c, s, d) {
+                      return getCircularProgressBar();
+                    },
+                  );
+          },
+        );
       case 4:
-        return GetBuilder<GroupController>(builder: (_) {
-          return groupController.member4ImageURL.isEmpty
-              ? const SizedBox.shrink()
-              : /*CircleAvatar(
+        return GetBuilder<GroupController>(
+          builder: (_) {
+            return groupController.member4ImageURL.isEmpty
+                ? const SizedBox.shrink()
+                : /*CircleAvatar(
                   radius: MediaQuery.of(context).size.width / 8,
                   child: Container(
                     decoration: BoxDecoration(
@@ -254,32 +256,32 @@ class SingleMemberFormWidgetState extends State<SingleMemberFormWidget> {
                             image:
                                 NetworkImage(groupController.member4ImageURL))),
                   ),
-                ); */
-              CachedNetworkImage(
-                  key: UniqueKey(),
-                  fit: BoxFit.cover,
-                  imageUrl: groupController.member4ImageURL,
-                  fadeOutCurve: Curves.easeOutExpo,
-                  imageBuilder: (c, provider) {
-                    return CircleAvatar(
-                      radius: MediaQuery.of(context).size.width / 8,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          image: DecorationImage(image: provider),
+                ); */ CachedNetworkImage(
+                    key: UniqueKey(),
+                    fit: BoxFit.cover,
+                    imageUrl: groupController.member4ImageURL,
+                    fadeOutCurve: Curves.easeOutExpo,
+                    imageBuilder: (c, provider) {
+                      return CircleAvatar(
+                        radius: MediaQuery.of(context).size.width / 8,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            image: DecorationImage(image: provider),
+                          ),
                         ),
-                      ),
-                    );
-                  },
-                  placeholder: (c, s) {
-                    return getCircularProgressBar();
-                  },
-                  errorWidget: (c, s, d) {
-                    return getCircularProgressBar();
-                  },
-                );
-        });
-        */
+                      );
+                    },
+                    placeholder: (c, s) {
+                      return getCircularProgressBar();
+                    },
+                    errorWidget: (c, s, d) {
+                      return getCircularProgressBar();
+                    },
+                  );
+          },
+        );
+
       default:
         return GetBuilder<GroupController>(
           builder: (_) {

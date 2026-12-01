@@ -12,6 +12,7 @@ import '../../models/locations/supported_area.dart';
 
 import 'dart:developer' as debug;
 import '../utils/globals.dart';
+import 'groups_screen.dart';
 import 'single_member_form_widget.dart';
 
 class GroupRegistrationWidget extends StatelessWidget {
@@ -192,6 +193,7 @@ class GroupRegistrationWidget extends StatelessWidget {
   Widget buildRecruit(BuildContext context) {
     // Invoked so that we set captured image locations using the document id.
     groupController.setGroupDocumentReference();
+    groupController.setShowProgressIndicator(false);
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
       child: SingleChildScrollView(
@@ -283,7 +285,7 @@ class GroupRegistrationWidget extends StatelessWidget {
               phoneNumberController: phoneNumber2EditingController,
               memberIndex: 2,
             ),
-            /*
+
             SingleMemberFormWidget(
               userNameController: username3EditingController,
               phoneNumberController: phoneNumber3EditingController,
@@ -294,7 +296,7 @@ class GroupRegistrationWidget extends StatelessWidget {
               phoneNumberController: phoneNumber4EditingController,
               memberIndex: 4,
             ),
-            */
+
             GetBuilder<GroupController>(
               builder: (_) {
                 return groupController.showProgressBar
@@ -409,6 +411,149 @@ class GroupRegistrationWidget extends StatelessWidget {
     );
   }
 
+  bool isSingleMemberDataIncomplete(int memberIndex) {
+    switch (memberIndex) {
+      case 1:
+        return (username1EditingController.text.isNotEmpty &&
+                (phoneNumber1EditingController.text.isEmpty ||
+                    groupController.member1ImageURL.isEmpty)) ||
+            (phoneNumber1EditingController.text.isNotEmpty &&
+                (username1EditingController.text.isEmpty ||
+                    groupController.member1ImageURL.isEmpty)) ||
+            (groupController.member1ImageURL.isNotEmpty &&
+                (username1EditingController.text.isEmpty ||
+                    phoneNumber1EditingController.text.isEmpty));
+
+      case 2:
+        return (username2EditingController.text.isNotEmpty &&
+                (phoneNumber2EditingController.text.isEmpty ||
+                    groupController.member2ImageURL.isEmpty)) ||
+            (phoneNumber2EditingController.text.isNotEmpty &&
+                (username2EditingController.text.isEmpty ||
+                    groupController.member1ImageURL.isEmpty)) ||
+            (groupController.member2ImageURL.isNotEmpty &&
+                (username2EditingController.text.isEmpty ||
+                    phoneNumber2EditingController.text.isEmpty));
+
+      case 3:
+        (username3EditingController.text.isNotEmpty &&
+                (phoneNumber3EditingController.text.isEmpty ||
+                    groupController.member3ImageURL.isEmpty)) ||
+            (phoneNumber3EditingController.text.isNotEmpty &&
+                (username3EditingController.text.isEmpty ||
+                    groupController.member3ImageURL.isEmpty)) ||
+            (groupController.member3ImageURL.isNotEmpty &&
+                (username3EditingController.text.isEmpty ||
+                    phoneNumber3EditingController.text.isEmpty));
+      case 4:
+        (username4EditingController.text.isNotEmpty &&
+                (phoneNumber4EditingController.text.isEmpty ||
+                    groupController.member3ImageURL.isEmpty)) ||
+            (phoneNumber4EditingController.text.isNotEmpty &&
+                (username4EditingController.text.isEmpty ||
+                    groupController.member4ImageURL.isEmpty)) ||
+            (groupController.member4ImageURL.isNotEmpty &&
+                (username4EditingController.text.isEmpty ||
+                    phoneNumber4EditingController.text.isEmpty));
+    }
+
+    return false;
+  }
+
+  bool isOrderCorrect() {
+    return isOrderForCorrect(0) &&
+        isOrderForCorrect(1) &&
+        isOrderForCorrect(2) &&
+        isOrderForCorrect(3) &&
+        isOrderForCorrect(4);
+  }
+
+  bool isOrderForCorrect(int memberIndex) {
+    switch (memberIndex) {
+      case 1:
+        return leaderUsernameEditingController.text.isNotEmpty &&
+            leaderPhoneNumberEditingController.text.isNotEmpty &&
+            groupController.leaderImageURL.isNotEmpty &&
+            username1EditingController.text.isNotEmpty &&
+            phoneNumber1EditingController.text.isNotEmpty &&
+            groupController.member1ImageURL.isNotEmpty &&
+            username2EditingController.text.isEmpty &&
+            phoneNumber2EditingController.text.isEmpty &&
+            groupController.member2ImageURL.isEmpty &&
+            username3EditingController.text.isEmpty &&
+            phoneNumber3EditingController.text.isEmpty &&
+            groupController.member3ImageURL.isEmpty &&
+            username4EditingController.text.isEmpty &&
+            phoneNumber4EditingController.text.isEmpty &&
+            groupController.member4ImageURL.isEmpty;
+
+      case 2:
+        return leaderUsernameEditingController.text.isNotEmpty &&
+            leaderPhoneNumberEditingController.text.isNotEmpty &&
+            groupController.leaderImageURL.isNotEmpty &&
+            username1EditingController.text.isNotEmpty &&
+            phoneNumber1EditingController.text.isNotEmpty &&
+            groupController.member1ImageURL.isNotEmpty &&
+            username2EditingController.text.isNotEmpty &&
+            phoneNumber2EditingController.text.isNotEmpty &&
+            groupController.member2ImageURL.isNotEmpty &&
+            username3EditingController.text.isEmpty &&
+            phoneNumber3EditingController.text.isEmpty &&
+            groupController.member3ImageURL.isEmpty &&
+            username4EditingController.text.isEmpty &&
+            phoneNumber4EditingController.text.isEmpty &&
+            groupController.member4ImageURL.isEmpty;
+      case 3:
+        return leaderUsernameEditingController.text.isNotEmpty &&
+            leaderPhoneNumberEditingController.text.isNotEmpty &&
+            groupController.leaderImageURL.isNotEmpty &&
+            username1EditingController.text.isNotEmpty &&
+            phoneNumber1EditingController.text.isNotEmpty &&
+            groupController.member1ImageURL.isNotEmpty &&
+            username2EditingController.text.isNotEmpty &&
+            phoneNumber2EditingController.text.isNotEmpty &&
+            groupController.member2ImageURL.isNotEmpty &&
+            username3EditingController.text.isNotEmpty &&
+            phoneNumber3EditingController.text.isNotEmpty &&
+            groupController.member3ImageURL.isNotEmpty &&
+            username4EditingController.text.isEmpty &&
+            phoneNumber4EditingController.text.isEmpty &&
+            groupController.member4ImageURL.isEmpty;
+      case 4:
+        return leaderUsernameEditingController.text.isNotEmpty &&
+            leaderPhoneNumberEditingController.text.isNotEmpty &&
+            groupController.leaderImageURL.isNotEmpty &&
+            username1EditingController.text.isNotEmpty &&
+            phoneNumber1EditingController.text.isNotEmpty &&
+            groupController.member1ImageURL.isNotEmpty &&
+            username2EditingController.text.isNotEmpty &&
+            phoneNumber2EditingController.text.isNotEmpty &&
+            groupController.member2ImageURL.isNotEmpty &&
+            username3EditingController.text.isNotEmpty &&
+            phoneNumber3EditingController.text.isNotEmpty &&
+            groupController.member3ImageURL.isNotEmpty &&
+            username4EditingController.text.isNotEmpty &&
+            phoneNumber4EditingController.text.isNotEmpty &&
+            groupController.member4ImageURL.isNotEmpty;
+      default:
+        return leaderUsernameEditingController.text.isNotEmpty &&
+            leaderPhoneNumberEditingController.text.isNotEmpty &&
+            groupController.leaderImageURL.isNotEmpty &&
+            username1EditingController.text.isEmpty &&
+            phoneNumber1EditingController.text.isEmpty &&
+            groupController.member1ImageURL.isEmpty &&
+            username2EditingController.text.isEmpty &&
+            phoneNumber2EditingController.text.isEmpty &&
+            groupController.member2ImageURL.isEmpty &&
+            username3EditingController.text.isEmpty &&
+            phoneNumber3EditingController.text.isEmpty &&
+            groupController.member3ImageURL.isEmpty &&
+            username4EditingController.text.isEmpty &&
+            phoneNumber4EditingController.text.isEmpty &&
+            groupController.member4ImageURL.isEmpty;
+    }
+  }
+
   Widget createGroupButton(BuildContext context) => Container(
     width: MediaQuery.of(context).size.width,
     height: 45,
@@ -418,64 +563,87 @@ class GroupRegistrationWidget extends StatelessWidget {
     ),
     child: InkWell(
       onTap: () async {
-        if (groupSpecificAreaEditingController.text.isEmpty) {
+        if (leaderUsernameEditingController.text.isEmpty) {
           getSnapbar(
             'Group Registration Error',
-            'Group Specific Area Not Entered.',
+            'Group Leader\'s Username Not Entered.',
           );
         } else if (leaderPhoneNumberEditingController.text.isEmpty) {
           getSnapbar(
             'Group Registration Error',
-            'Leader Phone Number Not Entered.',
+            'Group Leader\'s Phone Number Not Entered.',
           );
-        } else if (leaderPhoneNumberEditingController.text.length != 10) {
+        } else if (leaderPhoneNumberEditingController.text.isNotEmpty &&
+            leaderPhoneNumberEditingController.text.length != 10) {
           getSnapbar(
             'Group Registration Error',
-            'Invalid Leader Phone Number.',
-          );
-        } else if (leaderUsernameEditingController.text.isEmpty) {
-          getSnapbar(
-            'Group Registration Error',
-            'Leader Username Not Entered.',
+            'Invalid Group Leader\'s Phone Number.',
           );
         } else if (groupController.leaderImageURL.isEmpty ||
             groupController.leaderProfileImageFile == null) {
           getSnapbar(
             'Group Registration Error',
-            'Leader Profile Image Not Entered.',
+            'Group Leader\'s Profile Image Not Entered.',
+          );
+        } else if (groupNameEditingController.text.isEmpty) {
+          getSnapbar('Group Registration Error', 'Group Name Not Entered.');
+        } else if (groupSpecificAreaEditingController.text.isEmpty) {
+          getSnapbar(
+            'Group Registration Error',
+            'Group\'s Specific Area Not Entered.',
+          );
+        } else if (groupController.groupImageURL == null ||
+            groupController.groupImageURL!.isEmpty) {
+          getSnapbar('Group Registration Error', 'Group\'s Image Not Picked.');
+        } else if (isSingleMemberDataIncomplete(1)) {
+          getSnapbar(
+            'Group Registration Error',
+            'Make Sure To Enter EVERYTHING For Member 1.',
+          );
+        } else if (isSingleMemberDataIncomplete(2)) {
+          getSnapbar(
+            'Group Registration Error',
+            'Make Sure To Enter EVERYTHING For Member 2.',
+          );
+        } else if (isSingleMemberDataIncomplete(3)) {
+          getSnapbar(
+            'Group Registration Error',
+            'Make Sure To Enter EVERYTHING For Member 3.',
+          );
+        } else if (isSingleMemberDataIncomplete(4)) {
+          getSnapbar(
+            'Group Registration Error',
+            'Make Sure To Enter EVERYTHING For Member 4.',
+          );
+        } else if (!isOrderCorrect()) {
+          getSnapbar(
+            'Group Registration Error',
+            'Group Members Order Is Incorrect.',
           );
         } else if (phoneNumber1EditingController.text.isNotEmpty &&
             phoneNumber1EditingController.text.length != 10) {
           getSnapbar(
             'Group Registration Error',
-            'Invalid Member1 Phone Number.',
+            'Invalid Group Member 1\'s Phone Number.',
           );
-        } else if (phoneNumber1EditingController.text.isNotEmpty &&
-            username1EditingController.text.isEmpty) {
-          getSnapbar(
-            'Group Registration Error',
-            'Member1 Username Not Entered.',
-          );
-        } else if (phoneNumber1EditingController.text.isNotEmpty &&
-            (groupController.member1ImageURL.isEmpty ||
-                groupController.member1ProfileImageFile == null)) {
-          getSnapbar('Group Registration Error', 'Member1 Image Not Entered.');
         } else if (phoneNumber2EditingController.text.isNotEmpty &&
             phoneNumber2EditingController.text.length != 10) {
           getSnapbar(
             'Group Registration Error',
-            'Invalid Member2 Phone Number.',
+            'Invalid Group Member 2\'s Phone Number.',
           );
-        } else if (phoneNumber2EditingController.text.isNotEmpty &&
-            username2EditingController.text.isEmpty) {
+        } else if (phoneNumber3EditingController.text.isNotEmpty &&
+            phoneNumber3EditingController.text.length != 10) {
           getSnapbar(
             'Group Registration Error',
-            'Member2 Username Not Entered.',
+            'Invalid Group Member 3\'s Phone Number.',
           );
-        } else if (phoneNumber2EditingController.text.isNotEmpty &&
-            (groupController.member2ImageURL.isEmpty ||
-                groupController.member2ProfileImageFile == null)) {
-          getSnapbar('Group Registration Error', 'Member2 Image Not Entered.');
+        } else if (phoneNumber4EditingController.text.isNotEmpty &&
+            phoneNumber4EditingController.text.length != 10) {
+          getSnapbar(
+            'Group Registration Error',
+            'Invalid Group Member 4\'s Phone Number.',
+          );
         } else {
           groupController.setShowProgressIndicator(true);
           //if (isLeaderValidated) {
@@ -485,7 +653,7 @@ class GroupRegistrationWidget extends StatelessWidget {
           // It takes time to go to the next page.
           if (result == GroupSavingStatus.saved) {
             groupController.setShowProgressIndicator(false);
-            Get.to(() => StartScreen());
+            Get.to(() => GroupsScreen());
           }
           /*} else {
                 final auth = FirebaseAuth.instance;

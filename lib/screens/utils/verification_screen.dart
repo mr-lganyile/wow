@@ -220,6 +220,18 @@ class _VerificationScreenState extends State<VerificationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          iconSize: 20,
+          color: MyApplication.logoColor2,
+          onPressed: (() {
+            Get.back();
+          }),
+        ),
+        elevation: 0,
+      ),
       backgroundColor: Colors.black,
       body: SafeArea(
         child: SizedBox.expand(

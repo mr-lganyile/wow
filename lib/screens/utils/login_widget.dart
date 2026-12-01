@@ -62,7 +62,25 @@ class LoginWidget extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                 ),
-                const SizedBox(height: 10),
+
+                // const SizedBox(height: 10),
+                GetBuilder<SharedResourcesController>(
+                  builder: (_) {
+                    return sharedResourcesController.showLoginProgressBar
+                        ? IconButton(
+                            icon: const Icon(Icons.refresh),
+                            iconSize: blueIconsSize,
+                            color: MyApplication.backArrowColor,
+                            onPressed: (() {
+                              sharedResourcesController.setShowLoginProgressBar(
+                                false,
+                              );
+                            }),
+                          )
+                        : const SizedBox.shrink();
+                  },
+                ),
+                // const SizedBox(height: 10),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: TextField(
@@ -130,6 +148,21 @@ class LoginWidget extends StatelessWidget {
     ),
     child: InkWell(
       onTap: () async {
+        if (phoneNumberEditingController.text.isEmpty) {
+          getSnapbar("Error", "Ensure A Phone Number Is Entered.");
+          return;
+        } else if (!(phoneNumberEditingController.text.startsWith('06') ||
+            phoneNumberEditingController.text.startsWith('07') ||
+            phoneNumberEditingController.text.startsWith('08'))) {
+          getSnapbar(
+            "Error",
+            "South African Phone Numbers Start With 06, 07 or 08.",
+          );
+          return;
+        } else if (phoneNumberEditingController.text.length != 10) {
+          getSnapbar("Error", "Phone Number Does Not Have 10 Digits.");
+          return;
+        }
         String phoneNumber =
             '+27${phoneNumberEditingController.text.substring(1)}';
 
