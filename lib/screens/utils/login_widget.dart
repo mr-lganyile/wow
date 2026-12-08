@@ -219,7 +219,7 @@ class LoginWidget extends StatelessWidget {
                 false,
               );
             }
-            debug.log('The provided phone number is $phoneNumber.');
+            // debug.log('The provided phone number is $phoneNumber.');
 
             Get.to(
               () => VerificationScreen(

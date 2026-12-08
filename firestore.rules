@@ -531,5 +531,15 @@ service cloud.firestore {
       allow read;
       allow write: if isAdmin();
     }
+
+    match /stokvels/{stokvelId}{
+      allow read;
+      allow write: if isAdmin();
+
+      match /rewards/{rewardId}{
+      allow read;
+      allow write: if isAdmin();
+      }
+    }
   }
 }  

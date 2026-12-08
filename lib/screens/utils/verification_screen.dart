@@ -65,7 +65,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
       final auth = FirebaseAuth.instance;
       await auth.signInWithCredential(credential);
 
-      debug.log('Credentials Verified Successfully');
+      // debug.log('Credentials Verified Successfully');
 
       auth.currentUser!
           .getIdToken(true)
@@ -181,7 +181,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
           .getIdToken(true)
           .then((token) async {
             if (widget.forAdmin) {
-              debug.log('admin login part');
+              // debug.log('admin login part');
               await adminController.findAdmin(auth.currentUser!.uid).then((
                 admin,
               ) {
