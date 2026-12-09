@@ -16,19 +16,21 @@ import '../screens/utils/globals.dart';
 import 'user_controller.dart';
 import 'group_controller.dart';
 
-// Branch : competition_resources_crud ->  competitions_data_access
-class CompetitionController extends GetxController {
-  FirebaseFirestore firestore;
-  FirebaseFunctions functions;
-  Reference storage;
-  FirebaseAuth auth;
+import '/controllers/top_controller.dart';
 
+// Branch : competition_resources_crud ->  competitions_data_access
+class CompetitionController extends TopController {
   CompetitionController({
-    required this.firestore,
-    required this.storage,
-    required this.functions,
-    required this.auth,
-  });
+    required FirebaseFirestore firestore,
+    required FirebaseFunctions functions,
+    required Reference storage,
+    required FirebaseAuth auth,
+  }) : super(
+         firestore: firestore,
+         functions: functions,
+         storage: storage,
+         auth: auth,
+       );
 
   static CompetitionController competitionController = Get.find();
   GroupController groupController = GroupController.instance;

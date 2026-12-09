@@ -11,6 +11,8 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '/controllers/top_controller.dart';
+
 import '../../models/hosting areas/draw_grand_price.dart';
 import '../models/hosting areas/hosted_draw.dart';
 import '../models/hosting areas/host_info.dart';
@@ -30,18 +32,18 @@ enum HostedDrawSavingStatus { loginRequired, incomplete, saved, notSaved }
 enum NoticeSavingStatus { adminLoginRequired, incomplete, saved }
 
 // Branch : store_resources_crud ->  store_resources_crud_data_access
-class HostingAreaController extends GetxController {
-  FirebaseFirestore firestore;
-  FirebaseFunctions functions;
-  Reference storage;
-  FirebaseAuth auth;
-
+class HostingAreaController extends TopController {
   HostingAreaController({
-    required this.firestore,
-    required this.storage,
-    required this.functions,
-    required this.auth,
-  });
+    required FirebaseFirestore firestore,
+    required FirebaseFunctions functions,
+    required Reference storage,
+    required FirebaseAuth auth,
+  }) : super(
+         firestore: firestore,
+         functions: functions,
+         storage: storage,
+         auth: auth,
+       );
 
   final drawKeyPart = 'kankuxa';
 

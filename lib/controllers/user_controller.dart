@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'dart:developer' as debug;
 
+import '/controllers/top_controller.dart';
+
 import '/controllers/language_controller.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
@@ -26,21 +28,21 @@ enum UserSavingStatus {
   saved,
 }
 
-class UserController extends GetxController {
+class UserController extends TopController {
   static UserController userController = Get.find();
   LanguageController languageController = LanguageController.languageController;
 
-  FirebaseFirestore firestore;
-  FirebaseFunctions functions;
-  Reference storage;
-  FirebaseAuth auth;
-
   UserController({
-    required this.firestore,
-    required this.storage,
-    required this.functions,
-    required this.auth,
-  });
+    required FirebaseFirestore firestore,
+    required FirebaseFunctions functions,
+    required Reference storage,
+    required FirebaseAuth auth,
+  }) : super(
+         firestore: firestore,
+         functions: functions,
+         storage: storage,
+         auth: auth,
+       );
 
   // ignore: prefer_final_fields
   Rx<my.User?> _currentlyLoggedInUser = Rx(null);

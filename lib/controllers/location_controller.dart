@@ -7,21 +7,23 @@ import '/models/locations/supported_area.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get/get.dart';
 
-// Branch : supported_locations_resources_crud ->  supported_locations_resources_data_access
-class LocationController extends GetxController {
-  FirebaseFirestore firestore;
-  FirebaseFunctions functions;
-  Reference storage;
-  FirebaseAuth auth;
+import '/controllers/top_controller.dart';
 
+// Branch : supported_locations_resources_crud ->  supported_locations_resources_data_access
+class LocationController extends TopController {
   int supportedAreasPageMultiple = 0;
 
   LocationController({
-    required this.firestore,
-    required this.storage,
-    required this.functions,
-    required this.auth,
-  });
+    required FirebaseFirestore firestore,
+    required FirebaseFunctions functions,
+    required Reference storage,
+    required FirebaseAuth auth,
+  }) : super(
+         firestore: firestore,
+         functions: functions,
+         storage: storage,
+         auth: auth,
+       );
 
   static LocationController locationController = Get.find();
 

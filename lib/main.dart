@@ -6,6 +6,7 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'controllers/stokvel_controller.dart';
 import 'controllers/user_controller.dart';
 import 'controllers/admin_controller.dart';
 import 'controllers/competition_controller.dart';
@@ -68,7 +69,14 @@ void prepareControllers(bucket) {
 
   final auth = FirebaseAuth.instance;
 
-  Get.put(LanguageController());
+  Get.put(
+    LanguageController(
+      firestore: firestore,
+      functions: functions,
+      storage: storage,
+      auth: auth,
+    ),
+  );
   Get.put(
     UserController(
       firestore: firestore,
@@ -120,7 +128,22 @@ void prepareControllers(bucket) {
       auth: auth,
     ),
   );
-  Get.put(SharedResourcesController());
+  Get.put(
+    SharedResourcesController(
+      firestore: firestore,
+      functions: functions,
+      storage: storage,
+      auth: auth,
+    ),
+  );
+  Get.put(
+    StokvelController(
+      firestore: firestore,
+      functions: functions,
+      storage: storage,
+      auth: auth,
+    ),
+  );
 }
 
 // Testing framework(mocha) not yet intalled.

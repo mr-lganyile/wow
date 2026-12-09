@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import '../main.dart';
 import '/models/users/user.dart';
 
+import '/controllers/top_controller.dart';
+
 import '../models/competitions/activation_request.dart';
 import '../models/competitions/voucher_type.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -54,18 +56,18 @@ enum GroupUpdatingStatus {
 
 // Some Unit Test Strucutures Exist.
 // Branch : group_resources_crud ->  group_crud_data_access
-class GroupController extends GetxController {
-  FirebaseFirestore firestore;
-  FirebaseFunctions functions;
-  Reference storage;
-  FirebaseAuth auth;
-
+class GroupController extends TopController {
   GroupController({
-    required this.firestore,
-    required this.functions,
-    required this.storage,
-    required this.auth,
-  });
+    required FirebaseFirestore firestore,
+    required FirebaseFunctions functions,
+    required Reference storage,
+    required FirebaseAuth auth,
+  }) : super(
+         firestore: firestore,
+         functions: functions,
+         storage: storage,
+         auth: auth,
+       );
 
   static GroupController instance = Get.find();
 

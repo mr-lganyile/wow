@@ -14,6 +14,8 @@ import '../models/competitions/money_bag.dart';
 import '../models/users/recruitment_history.dart';
 import '../models/users/abstract_user.dart';
 
+import '/controllers/top_controller.dart';
+
 import '../models/competitions/activation_request.dart';
 import '../models/converter.dart';
 import '../models/locations/town_or_institution.dart';
@@ -41,18 +43,18 @@ enum RecruitmentHistorySavingStatus {
   saved,
 }
 
-class AdminController extends GetxController {
-  FirebaseFirestore firestore;
-  FirebaseFunctions functions;
-  Reference storage;
-  FirebaseAuth auth;
-
+class AdminController extends TopController {
   AdminController({
-    required this.firestore,
-    required this.storage,
-    required this.functions,
-    required this.auth,
-  });
+    required FirebaseFirestore firestore,
+    required FirebaseFunctions functions,
+    required Reference storage,
+    required FirebaseAuth auth,
+  }) : super(
+         firestore: firestore,
+         functions: functions,
+         storage: storage,
+         auth: auth,
+       );
 
   static AdminController adminController = Get.find();
   LanguageController languageController = LanguageController.languageController;

@@ -1,7 +1,22 @@
 import 'package:get/get.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
+import '/controllers/top_controller.dart';
 
-class SharedResourcesController extends GetxController {
-  SharedResourcesController();
+class SharedResourcesController extends TopController {
+  SharedResourcesController({
+    required FirebaseFirestore firestore,
+    required FirebaseFunctions functions,
+    required Reference storage,
+    required FirebaseAuth auth,
+  }) : super(
+         firestore: firestore,
+         functions: functions,
+         storage: storage,
+         auth: auth,
+       );
 
   // ignore: prefer_final_fields
   Rx<bool> _showProgressBar = Rx(false);

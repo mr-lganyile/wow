@@ -168,7 +168,7 @@ class LoginWidget extends StatelessWidget {
 
         // Enable progress bar for the current screen (login screen) if needed.
         if (!sharedResourcesController.showLoginProgressBar) {
-          debug.log('The provided phone number is $phoneNumber.');
+          // debug.log('The provided phone number is $phoneNumber.');
           sharedResourcesController.setShowLoginProgressBar(true);
         }
         await auth.verifyPhoneNumber(
