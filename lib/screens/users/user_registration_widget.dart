@@ -520,7 +520,7 @@ class UserRegistrationState extends State<UserRegistrationWidget> {
                                       );*/
 
                                       String phoneNumber =
-                                          '+27${phoneNumberEditingController.text.substring(1)}';
+                                          '+27${phoneNumberEditingController.text}';
 
                                       await auth.verifyPhoneNumber(
                                         phoneNumber:
