@@ -2,12 +2,13 @@ import '/models/locations/supported_area.dart';
 
 class Reward {
   String rewardId;
+  String stokvelFK;
   DateTime? dateObtained;
   double amounthWorth;
   String? winnerDemandDescription;
   String winnerUsername;
   String winnerImageURL;
-  SupportedArea winnerSupportedArea;
+  SupportedArea? winnerSupportedArea;
   String? proofOfPayment;
 
   String? testimony1VideoURL;
@@ -18,6 +19,7 @@ class Reward {
 
   Reward({
     required this.rewardId,
+    required this.stokvelFK,
     this.dateObtained,
     required this.amounthWorth,
     this.winnerDemandDescription,
@@ -34,6 +36,7 @@ class Reward {
 
   Map<String, dynamic> toJson() => {
     'rewardId': rewardId,
+    'stokvelFK': stokvelFK,
     'dateObtained': dateObtained == null
         ? null
         : {
@@ -47,7 +50,7 @@ class Reward {
     'winnerDemandDescription': winnerDemandDescription,
     'winnerUsername': winnerUsername,
     'winnerImageURL': winnerImageURL,
-    'winnerSupportedArea': winnerSupportedArea.toJson(),
+    'winnerSupportedArea': winnerSupportedArea!.toJson(),
     'proofOfPayment': proofOfPayment,
     'testimony1VideoURL': testimony1VideoURL,
     'testimony2ImageURL': testimony2ImageURL,
@@ -58,6 +61,7 @@ class Reward {
 
   factory Reward.fromJson(dynamic json) => Reward(
     rewardId: json['rewardId'],
+    stokvelFK: json['stokvelFK'],
     dateObtained: DateTime(
       json['dateObtained']['year'],
       json['dateObtained']['month'],

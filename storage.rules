@@ -130,7 +130,7 @@ service firebase.storage {
       allow write;
     }
 
-    // reward image id form : dd-mm-yyyy@00h00.mp4
+    // reward image id form : dd-mm-yyyy@00h00-1.mp4
     match /{host}/stokvels/{stokvelId}/rewards/images/{rewardImageId} {
       allow read;
       allow write;

@@ -146,6 +146,163 @@ export const saveHostingAreas = onRequest(
         // Send back a message that we"ve successfully written to the db.
         res.json({ result: `All Hosting Areas Are Saved.` });
     });
+
+// http://127.0.0.1:5001/wow-we-won/africa-south1/saveStokvel?stokvelTypeIndex=2&stokvelAmount=25
+export const createMayvilleStokvel = onRequest(
+    { region: "africa-south1" },
+    async (req, res) => {
+
+
+        const dateObject = Timestamp.now().toDate();
+
+        const year = dateObject.getFullYear();
+        const month = dateObject.getMonth() + 1;
+        const date = dateObject.getDate();
+        const hour = dateObject.getHours() + 2;
+        const minute = dateObject.getMinutes();
+
+        const createdOn = {
+            'year': year,
+            'month': month,
+            'date': date,
+            'hour': hour,
+            'minute': minute
+        };
+
+
+        const stokvelAmount = parseInt(req.query.stokvelAmount);
+        let stokvelType;
+
+
+        switch (parseInt(req.query.stokvelTypeIndex)) {
+            case 0:
+                stokvelType = "daily";
+                break;
+            case 1:
+                stokvelType = "weekly";
+                break;
+            default:
+                stokvelType = "monthly";
+        }
+
+        const stokvelId = `mayville-R${stokvelAmount}-on${stokvelType}basis-from-${date}-${month}-${year}@${hour}h${minute}`;
+
+        const stokvelReference = getFirestore().collection("stokvels")
+            .doc(stokvelId);
+
+        const stokvel = {
+            stokvelId: stokvelId,
+            townOrInstitutionImageURL: "hosting_areas/e4drbsfkrnds48dnmd.jpg",
+            stokvelType: stokvelType,
+            playingAmount: stokvelAmount,
+            nextStakeAmount: 500,
+            numberOfNextPayouts: 2,
+            createdOn: createdOn,
+            supportedTownOrInstitution: {
+                cityFK: "1",
+                townOrInstitutionName: "Mayville",
+                townOrInstitutionNo: "5",
+            },
+        }
+
+        await stokvelReference.set(stokvel);
+
+        // Send back a message that we"ve successfully written to the db.
+        res.json({ result: `Mayville Stokvel Saved.` });
+    });
+
+const rewardSkeleton = async () => {
+
+    // `mayville-R${stokvelAmount}-on${stokvelType}basis-from-${date}-${month}-${year}@${hour}h${minute}`
+    const stokvelFK = "";
+
+    const createdOn = {
+        'year': 0,
+        'month': 0,
+        'date': 0,
+        'hour': 0,
+        'minute': 0
+    };
+
+    let rewardId = stokvelFK.substring(stokvelFK.indexOf("from") + 6);
+
+    const rewardReference = getFirestore().collection("stokvels")
+        .doc(stokvelFK).collection("rewards")
+        .doc(rewardId);
+
+    const reward = {
+        rewardId: rewardId,
+        stokvelFK: stokvelFK,
+        dateObtained: createdOn,
+        amounthWorth: 0,
+        winnerDemandDescription: "",
+        winnerUsername: "",
+        winnerImageURL: "",
+        winnerSupportedArea: null,
+        proofOfPayment: null,
+        testimony1VideoURL: null,
+        testimony2ImageURL: null,
+        testimony3ImageURL: null,
+        testimony4ImageURL: null,
+        testimony5ImageURL: null,
+    }
+
+    await rewardReference.set(reward);
+
+    // Send back a message that we"ve successfully written to the db.
+    res.json({ result: `Mayville Stokvel Reward Saved.` });
+
+}
+
+// http://127.0.0.1:5001/wow-we-won/africa-south1/createStokvel
+export const createMayvilleStokvelReward = onRequest(
+    { region: "africa-south1" },
+    async (req, res) => {
+
+        // `mayville-R${stokvelAmount}-on-${stokvelType}-basis-from-${date}-${month}-${year}@${hour}h${minute}`
+        const stokvelFK = "mayville-r25-on-monthly-basis-from-24-06-2027@22h35";
+
+        const createdOn = {
+            'year': 2027,
+            'month': 7,
+            'date': 5,
+            'hour': 12,
+            'minute': 45
+        };
+
+        let rewardId = stokvelFK.substring(stokvelFK.indexOf("from") + 6);
+
+        const rewardReference = getFirestore().collection("stokvels")
+            .doc(stokvelFK).collection("rewards")
+            .doc(rewardId);
+
+        const reward = {
+            rewardId: rewardId,
+            stokvelFK: stokvelFK,
+            dateObtained: createdOn,
+            amounthWorth: 500,
+            winnerDemandDescription: "Buy my 9 years old daughter a school uniform.",
+            winnerUsername: "Zandile (MaZet)",
+            winnerImageURL: "/mayville/users/profile_images/+27623456789.jpg",
+            winnerSupportedArea: {
+                townOrInstitutionFK: "5",
+                areaName: "Cato Crest-Mayville-Durban-Kwa Zulu Natal-South ",
+                areaNo: "31",
+            },
+            proofOfPayment: null,
+            testimony1VideoURL: `/mayville/stokvels/${stokvelFK}/rewards/videos/24-06-2027@22h35`,
+            testimony2ImageURL: `/mayville/stokvels/${stokvelFK}/rewards/images/24-06-2027@22h35-2`,
+            testimony3ImageURL: `/mayville/stokvels/${stokvelFK}/rewards/images/24-06-2027@22h35-3`,
+            testimony4ImageURL: `/mayville/stokvels/${stokvelFK}/rewards/images/24-06-2027@22h35-4`,
+            testimony5ImageURL: `/mayville/stokvels/${stokvelFK}/rewards/images/24-06-2027@22h35-5`,
+        }
+
+        await rewardReference.set(reward);
+
+        // Send back a message that we"ve successfully written to the db.
+        res.json({ result: `Mayville Stokvel Reward Saved.` });
+    });
+
 // http://127.0.0.1:5001/wow-we-won/africa-south1/removeActivationRequestsOnAllGroups?townOrInstitutionNo=7
 export const removeActivationRequestsOnAllGroups = onRequest({
     region: "africa-south1"

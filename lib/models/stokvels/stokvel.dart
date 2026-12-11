@@ -4,6 +4,7 @@ enum StokvelType { daily, weekly, monthly }
 
 class Stokvel {
   String stokvelId;
+  String townOrInstitutionImageURL;
   StokvelType stokvelType;
   double playingAmount;
   SupportedTownOrInstitution supportedTownOrInstitution;
@@ -13,6 +14,7 @@ class Stokvel {
 
   Stokvel({
     required this.stokvelId,
+    required this.townOrInstitutionImageURL,
     required this.stokvelType,
     required this.playingAmount,
     required this.supportedTownOrInstitution,
@@ -24,19 +26,19 @@ class Stokvel {
   String stokvelTypeAsString() {
     switch (stokvelType) {
       case StokvelType.daily:
-        return 'Daily';
+        return 'daily';
       case StokvelType.weekly:
-        return 'Weekly';
+        return 'weekly';
       default:
-        return 'Monthly';
+        return 'monthly';
     }
   }
 
   static StokvelType stokvelTypeAsEnum(String stokvelType) {
     switch (stokvelType) {
-      case 'Daily':
+      case 'daily':
         return StokvelType.daily;
-      case 'Weekly':
+      case 'weekly':
         return StokvelType.weekly;
       default:
         return StokvelType.monthly;
@@ -45,6 +47,7 @@ class Stokvel {
 
   Map<String, dynamic> toJson() => {
     'stokvelId': stokvelId,
+    'townOrInstitutionImageURL': townOrInstitutionImageURL,
     'stokvelType': stokvelTypeAsString(),
     'playingAmount': playingAmount,
     'supportedTownOrInstitution': supportedTownOrInstitution.toJson(),
@@ -63,6 +66,7 @@ class Stokvel {
 
   factory Stokvel.fromJson(dynamic json) => Stokvel(
     stokvelId: json['stokvelId'],
+    townOrInstitutionImageURL: json['townOrInstitutionImageURL'],
     stokvelType: stokvelTypeAsEnum(json['stokvelType']),
     playingAmount: json['playingAmount'],
     supportedTownOrInstitution: SupportedTownOrInstitution.fromJson(
