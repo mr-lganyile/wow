@@ -1142,7 +1142,6 @@ export const createWonPriceSummary =
                                 groupCreatorUsername: wonGroup.groupCreatorUsername,
                                 groupCreatorImageURL: wonGroup.groupCreatorImageURL,
                                 groupCreatorPhoneNumber: wonGroup.groupCreatorPhoneNumber,
-                                wonGroupId: groupToWinId,
                             };
 
                             // Create won price summary.

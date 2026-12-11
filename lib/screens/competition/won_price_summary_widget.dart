@@ -490,6 +490,7 @@ class WonPriceSummaryWidgetState extends State<WonPriceSummaryWidget> {
 
   @override
   Widget build(BuildContext context) {
+    debug.log(widget.wonPriceSummary.toString());
     return SizedBox(
       //height: 550,
       child: Column(

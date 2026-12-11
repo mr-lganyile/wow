@@ -28,6 +28,8 @@ class WonPriceSummary implements Comparable<WonPriceSummary> {
 
   DateTime wonDate;
 
+  // storeSection exist in the createwonpricesummary cloud function but not here.
+
   WonPriceSummary({
     required this.wonGroupId,
     required this.wonPriceSummaryId,
@@ -51,33 +53,40 @@ class WonPriceSummary implements Comparable<WonPriceSummary> {
   factory WonPriceSummary.fromJson(dynamic json) {
     debug.log(json['wonDate'].toString());
     return WonPriceSummary(
-      wonGroupId: json['wonGroupId'],
-      wonPriceSummaryId: json['wonPriceSummaryId'],
-      hostingAreaFK: json['hostingAreaFK'],
-      hostingAreaImageURL: json['hostingAreaImageURL'],
-      hostName: json['hostName'],
-      pickUpSpot: json['pickUpSpot'],
-      groupCreatorPhoneNumber: json['groupCreatorPhoneNumber'],
-      groupCreatorImageURL: json['groupCreatorImageURL'],
-      groupCreatorUsername: json['groupCreatorUsername'],
-      groupName: json['groupName'],
-      groupArea: SupportedArea.fromJson(json['groupArea']),
+      wonGroupId: json['wonGroupId'], // wonGroupId
+      wonPriceSummaryId: json['wonPriceSummaryId'], // wonPriceSummaryId
+      hostingAreaFK: json['hostingAreaFK'], // hostingAreaFK
+      hostingAreaImageURL: json['hostingAreaImageURL'], // hostingAreaImageURL
+      hostName: json['hostName'], // hostName
+      pickUpSpot: json['pickUpSpot'], // pickUpSpot
+      groupCreatorPhoneNumber:
+          json['groupCreatorPhoneNumber'], // groupCreatorPhoneNumber
+      groupCreatorImageURL:
+          json['groupCreatorImageURL'], // groupCreatorImageURL
+      groupCreatorUsername:
+          json['groupCreatorUsername'], // groupCreatorUsername
+      groupName: json['groupName'], // groupName
+      groupArea: SupportedArea.fromJson(json['groupArea']), // groupArea
       townOrInstitution: SupportedTownOrInstitution.fromJson(
         json['groupTownOrInstitution'],
-      ),
-      groupMembers: getGroupMembers(json['groupMembers']),
-      grandPriceDescription: json['grandPriceDescription'],
-      wonGrandPriceImageURL: json['wonGrandPriceImageURL'],
+      ), // groupTownOrInstitution
+      groupMembers: getGroupMembers(json['groupMembers']), // groupMembers
+      grandPriceDescription:
+          json['grandPriceDescription'], // grandPriceDescription
+      wonGrandPriceImageURL:
+          json['wonGrandPriceImageURL'], // wonGrandPriceImageURL
       wonDate: DateTime(
         json['wonDate']['year'],
         json['wonDate']['month'],
         json['wonDate']['day'],
         json['wonDate']['hour'],
         json['wonDate']['minute'],
-      ),
+      ), // wonDate
       groupSpecificArea:
           // ignore: prefer_if_null_operators
-          json['groupSpecificArea'] == null ? null : json['groupSpecificArea'],
+          json['groupSpecificArea'] == null
+          ? null
+          : json['groupSpecificArea'], // groupSpecificArea
     );
   }
 

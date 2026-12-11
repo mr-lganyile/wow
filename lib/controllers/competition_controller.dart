@@ -15,6 +15,7 @@ import '../models/users/won_price_comment.dart';
 import '../screens/utils/globals.dart';
 import 'user_controller.dart';
 import 'group_controller.dart';
+import 'dart:developer' as debug;
 
 // Branch : competition_resources_crud ->  competitions_data_access
 class CompetitionController extends GetxController {
@@ -59,12 +60,14 @@ class CompetitionController extends GetxController {
       .where('groupArea.townOrInstitutionFK', isEqualTo: townOrInstitutionFK)
       .snapshots()
       .map((wonPriceSummariesSnapshot) {
+        debug.log('reading...${wonPriceSummariesSnapshot.size}');
         List<WonPriceSummary> list = wonPriceSummariesSnapshot.docs.map((
           wonPriceSummaryDoc,
         ) {
           WonPriceSummary wonPriceSummary = WonPriceSummary.fromJson(
             wonPriceSummaryDoc.data(),
           );
+          // debug.log(wonPriceSummary.toString());
           return wonPriceSummary;
         }).toList();
         list.sort();

@@ -227,6 +227,9 @@ class _VerificationScreenState extends State<VerificationScreen> {
           iconSize: 20,
           color: MyApplication.logoColor2,
           onPressed: (() {
+            sharedResourcesController.setShowSigninProgressBar(false);
+            sharedResourcesController.setShowLoginProgressBar(false);
+            sharedResourcesController.setShowProgressBar(false);
             Get.back();
           }),
         ),
