@@ -27,7 +27,8 @@ class StokvelController extends TopController {
   Stream<List<Reward>> readAllRewards(String stokvelId) => FirebaseFirestore
       .instance
       .collection('stokvels')
-      //.collection('rewards')
+      .doc(stokvelId)
+      .collection('rewards')
       .snapshots()
       .map((rewardsSnapshot) {
         List<Reward> list = rewardsSnapshot.docs.map((rewardDoc) {

@@ -1,4 +1,5 @@
 //import 'package:firebase_phone_auth_handler/firebase_phone_auth_handler.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -193,6 +194,50 @@ double blueIconsSize = 30;
 
 Widget getCircularProgressBar() =>
     Center(child: CircularProgressIndicator(color: backgroundResourcesColor));
+
+// Widget ready for close testing.
+Widget displayImage(String imageURL) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 15),
+    child: AspectRatio(
+      aspectRatio: 2 / 3,
+      child: FutureBuilder(
+        future: findFullURL(imageURL),
+        builder: (context, snapshot) {
+          if (snapshot.hasData) {
+            return CachedNetworkImage(
+              key: UniqueKey(),
+              fit: BoxFit.cover,
+              imageUrl: snapshot.data.toString(),
+              fadeOutCurve: Curves.easeOutExpo,
+              imageBuilder: (c, provider) {
+                return Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(5),
+                    image: DecorationImage(fit: BoxFit.cover, image: provider),
+                  ),
+                );
+              },
+              placeholder: (c, s) {
+                return getCircularProgressBar();
+              },
+              errorWidget: (c, s, d) {
+                return getCircularProgressBar();
+              },
+            );
+          } else if (snapshot.hasError) {
+            /*debug.log(
+              'Error Fetching Image from display image - ${snapshot.error}',
+            ); */
+            return getCircularProgressBar();
+          } else {
+            return getCircularProgressBar();
+          }
+        },
+      ),
+    ),
+  );
+}
 
 void getSnapbar(String title, message, {Icon? icon, Color? borderColor}) {
   Get.showSnackbar(
