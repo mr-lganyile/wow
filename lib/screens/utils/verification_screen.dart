@@ -162,7 +162,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
         // colorText: snackBarColorText,
         // borderColor: snackBarBorderColor,
         'Error',
-        'Wrong Verification Code.',
+        'Wrong Verification Code, Press The Refresh Icon To Retry.',
       );
       debug.log('Wrong Verification Code');
     }
@@ -212,8 +212,11 @@ class _VerificationScreenState extends State<VerificationScreen> {
           })
           .catchError((onError) {});
     } catch (error) {
-      getSnapbar('Error', 'Wrong Verification Code.');
-      debug.log('Wrong Verification Code');
+      getSnapbar(
+        'Error',
+        'Wrong Verification Code, Press The Refresh Icon To Retry.',
+      );
+      // debug.log('Wrong Verification Code');
     }
   }
 

@@ -375,35 +375,56 @@ class UserRegistrationState extends State<UserRegistrationWidget> {
                 const SizedBox(height: 5),
 
                 // Password
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 5),
-                  child: TextField(
-                    keyboardType: TextInputType.name,
-                    maxLength: 20,
-                    style: TextStyle(color: MyApplication.logoColor1),
-                    cursorColor: MyApplication.logoColor1,
-                    controller: passwordEditingController,
-                    decoration: InputDecoration(
-                      labelText: 'Password',
-                      prefixIcon: Icon(
-                        Icons.lock,
-                        color: MyApplication.logoColor1,
+                GetBuilder<shared.SharedResourcesController>(
+                  builder: (_) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
+                      child: TextField(
+                        keyboardType: TextInputType.name,
+                        maxLength: 20,
+                        style: TextStyle(color: MyApplication.logoColor1),
+                        cursorColor: MyApplication.logoColor1,
+                        controller: passwordEditingController,
+                        decoration: InputDecoration(
+                          labelText: 'Password',
+                          prefixIcon: Icon(
+                            Icons.lock,
+                            color: MyApplication.logoColor1,
+                          ),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              color: MyApplication.logoColor1,
+                              sharedResourcesController.hidePassword
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                            ),
+                            onPressed: () {
+                              sharedResourcesController.setHidePassword(
+                                !sharedResourcesController.hidePassword,
+                              );
+                            },
+                          ),
+                          labelStyle: TextStyle(
+                            fontSize: 14,
+                            color: MyApplication.logoColor2,
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(6),
+                            borderSide: BorderSide(
+                              color: MyApplication.logoColor2,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(6),
+                            borderSide: BorderSide(
+                              color: MyApplication.logoColor2,
+                            ),
+                          ),
+                        ),
+                        obscureText: sharedResourcesController.hidePassword,
                       ),
-                      labelStyle: TextStyle(
-                        fontSize: 14,
-                        color: MyApplication.logoColor2,
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(6),
-                        borderSide: BorderSide(color: MyApplication.logoColor2),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(6),
-                        borderSide: BorderSide(color: MyApplication.logoColor2),
-                      ),
-                    ),
-                    obscureText: true,
-                  ),
+                    );
+                  },
                 ),
 
                 const SizedBox(height: 5),

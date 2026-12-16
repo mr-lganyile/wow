@@ -74,7 +74,7 @@ class _StartScreenState extends State<StartScreen>
                   applicationIcon: CircleAvatar(
                     backgroundImage: AssetImage('assets/logo.png'),
                   ),
-                  applicationLegalese: 'Lealese',
+                  // applicationLegalese: 'Lealese',
                   applicationName: 'Wow',
                   applicationVersion: 'version 1.0.0',
                   children: [
@@ -88,7 +88,7 @@ class _StartScreenState extends State<StartScreen>
               );
             },
           ),
-
+          /*
           ListTile(
             leading: Icon(Icons.admin_panel_settings, size: listTilesIconSize),
             iconColor: MyApplication.logoColor1,
@@ -96,7 +96,7 @@ class _StartScreenState extends State<StartScreen>
             title: Text('Admin', style: TextStyle(fontSize: listTilesFontSize)),
             onTap: () => Get.to(() => AdminEntranceWidget()),
           ),
-          /*
+          
           ListTile(
             leading: Icon(Icons.group, size: listTilesIconSize),
             iconColor: MyApplication.logoColor1,
@@ -193,7 +193,8 @@ class _StartScreenState extends State<StartScreen>
       ),
       elevation: 0,
       centerTitle: true,
-      actions: [
+      /*actions: [
+        
         // Not Needed
         IconButton(
           icon: const Icon(Icons.search),
@@ -207,7 +208,7 @@ class _StartScreenState extends State<StartScreen>
           color: MyApplication.logoColor2,
           onPressed: (() {}),
         ),
-      ],
+      ], */
       /*flexibleSpace: Container(
           decoration: BoxDecoration(
             color: MyApplication.scaffoldColor,

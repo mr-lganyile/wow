@@ -4,6 +4,10 @@ class SharedResourcesController extends GetxController {
   SharedResourcesController();
 
   // ignore: prefer_final_fields
+  Rx<bool> _hidePassword = Rx(false);
+  bool get hidePassword => _hidePassword.value;
+
+  // ignore: prefer_final_fields
   Rx<bool> _showProgressBar = Rx(false);
   bool get showProgressBar => _showProgressBar.value;
 
@@ -30,6 +34,11 @@ class SharedResourcesController extends GetxController {
   bool get isLeaderValidated => _isLeaderValidated.value;
 
   static SharedResourcesController sharedResourcesController = Get.find();
+
+  void setHidePassword(bool hidePassword) {
+    _hidePassword = Rx(hidePassword);
+    update();
+  }
 
   void setShowProgressBar(bool showProgressBar) {
     _showProgressBar = Rx(showProgressBar);
