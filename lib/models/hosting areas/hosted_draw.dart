@@ -77,19 +77,24 @@ class HostedDraw implements Comparable<HostedDraw> {
     groupToWinId: json['groupToWinId'],
     hostingAreaFK: json['hostingAreaFK'],
     drawDateAndTime: DateTime(
-      json['drawDateAndTime']['year'] is int == false
-          ? 2027
+      json['drawDateAndTime']['year'] is int == false ||
+              json['drawDateAndTime']['year'] < 0
+          ? 0
           : json['drawDateAndTime']['year'],
-      json['drawDateAndTime']['month'] is int == false
-          ? 2
+      json['drawDateAndTime']['month'] is int == false ||
+              json['drawDateAndTime']['month'] < 0
+          ? 1
           : json['drawDateAndTime']['month'],
-      json['drawDateAndTime']['day'] is int == false
+      json['drawDateAndTime']['day'] is int == false ||
+              json['drawDateAndTime']['day'] < 0
           ? 1
           : json['drawDateAndTime']['day'],
-      json['drawDateAndTime']['hour'] is int == false
+      json['drawDateAndTime']['hour'] is int == false ||
+              json['drawDateAndTime']['hour'] < 0
           ? 12
           : json['drawDateAndTime']['hour'],
-      json['drawDateAndTime']['minute'] is int == false
+      json['drawDateAndTime']['minute'] is int == false ||
+              json['drawDateAndTime']['minute'] < 0
           ? 0
           : json['drawDateAndTime']['minute'],
     ),

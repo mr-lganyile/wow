@@ -562,6 +562,12 @@ class WonPriceSummaryWidgetState extends State<WonPriceSummaryWidget> {
                                           fit: BoxFit.cover,
                                           imageUrl: snapshot.data as String,
                                           fadeOutCurve: Curves.easeOutExpo,
+                                          /*
+                                          httpHeaders: const {
+                                            'Authorization':
+                                                'Bearer YOUR_ACCESS_TOKEN',
+                                            'Custom-Header': 'your-value',
+                                          }, */
                                           imageBuilder: (c, provider) {
                                             return CircleAvatar(
                                               radius: 40,

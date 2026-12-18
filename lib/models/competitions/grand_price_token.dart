@@ -38,21 +38,23 @@ class GrandPriceToken {
 
   factory GrandPriceToken.fromJson(dynamic json) {
     return GrandPriceToken(
-        grandPriceTokenId: json['grandPriceTokenId'],
-        grandPricesGridFK: json['grandPricesGridFK'],
-        tokenIndex: json['tokenIndex'],
-        //isPointed: json['isPointed'],
-        imageURL: json['imageURL'],
-        description: json['description']);
+      grandPriceTokenId: json['grandPriceTokenId'],
+      grandPricesGridFK: json['grandPricesGridFK'],
+      tokenIndex: json['tokenIndex'] is int == false ? -1 : json['tokenIndex'],
+      //isPointed: json['isPointed'],
+      imageURL: json['imageURL'],
+      description: json['description'],
+    );
   }
 
   factory GrandPriceToken.fromDrawGrandPrice(DrawGrandPrice drawGrandPrice) {
     return GrandPriceToken(
-        grandPriceTokenId: drawGrandPrice.grandPriceId!,
-        grandPricesGridFK: drawGrandPrice.hostedDrawFK!,
-        tokenIndex: drawGrandPrice.grandPriceIndex,
-        //isPointed: false,
-        imageURL: '',
-        description: drawGrandPrice.description);
+      grandPriceTokenId: drawGrandPrice.grandPriceId!,
+      grandPricesGridFK: drawGrandPrice.hostedDrawFK!,
+      tokenIndex: drawGrandPrice.grandPriceIndex,
+      //isPointed: false,
+      imageURL: '',
+      description: drawGrandPrice.description,
+    );
   }
 }

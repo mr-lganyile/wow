@@ -57,9 +57,7 @@ class HostsInfoWidgetState extends State<HostsInfoWidget> {
               }),
             );
           } else if (snapshot.hasError) {
-            /*
-                debug.log(
-                    "Error Fetching All Host Info Data - ${snapshot.error}"); */
+            debug.log("Error Fetching All Host Info Data - ${snapshot.error}");
             return getCircularProgressBar();
           } else {
             return getCircularProgressBar();

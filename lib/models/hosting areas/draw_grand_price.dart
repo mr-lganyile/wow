@@ -33,7 +33,9 @@ class DrawGrandPrice {
       hostedDrawFK: json['hostedDrawFK'],
       description: json['description'],
       imageURL: json['imageURL'],
-      grandPriceIndex: json['grandPriceIndex'],
+      grandPriceIndex: json['grandPriceIndex'] is int == false
+          ? -1
+          : json['grandPriceIndex'],
     );
   }
 

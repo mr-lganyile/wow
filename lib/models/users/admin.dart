@@ -64,9 +64,15 @@ class Admin extends AbstractUser {
     userId: json['userId'],
     adminType: Converter.toAdminType(json['adminType']),
     joinedOn: DateTime(
-      json['joinedOn']['year'],
-      json['joinedOn']['month'],
-      json['joinedOn']['day'],
+      json['joinedOn']['year'] is int == false || json['joinedOn']['year'] < 0
+          ? 0
+          : json['joinedOn']['year'],
+      json['joinedOn']['month'] is int == false || json['joinedOn']['month'] < 0
+          ? 0
+          : json['joinedOn']['month'],
+      json['joinedOn']['day'] is int == false || json['joinedOn']['day'] < 0
+          ? 0
+          : json['joinedOn']['day'],
     ),
     phoneNumber: json['phoneNumber'],
     townOrInstitution: Converter.toTownOrInstitution(json['townOrInstitution']),

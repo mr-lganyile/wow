@@ -64,48 +64,64 @@ class Competition {
   });
 
   factory Competition.fromJson(dynamic json) {
-    List<int> grandPricesOrder =
-        convertGrandPricesOrder(json["grandPricesOrder"]);
-    List<String> competitorsOrder =
-        convertCompetitorsOrder(json['competitorsOrder']);
+    List<int> grandPricesOrder = convertGrandPricesOrder(
+      json["grandPricesOrder"],
+    );
+    List<String> competitorsOrder = convertCompetitorsOrder(
+      json['competitorsOrder'],
+    );
     int pickingMultipleInSeconds = json['pickingMultipleInSeconds'];
     int timeBetweenPricePickingAndGroupPicking =
         json["timeBetweenPricePickingAndGroupPicking"];
 
     return Competition(
-        wonPrice: json['wonPrice'] != null
-            ? DrawGrandPrice.fromJson(json['wonPrice'])
-            : null,
-        wonGroup:
-            json['wonGroup'] != null ? Group.fromJson(json['wonGroup']) : null,
-        pickingMultipleInSeconds: pickingMultipleInSeconds,
-        timeBetweenPricePickingAndGroupPicking:
-            timeBetweenPricePickingAndGroupPicking,
-        groupPickingStartTime: json['groupPickingStartTime'],
-        displayPeriodAfterWinners: json['displayPeriodAfterWinners'],
-        competitionId: json['competitionId'],
-        hostingAreaFK: json['hostingAreaFK'],
-        competitionTownOrInstitution: SupportedTownOrInstitution.fromJson(
-            json['competitionTownOrInstitution']),
-        isLive: json['isLive'],
-        dateTime: DateTime(
-          json['dateTime']['year'],
-          json['dateTime']['month'],
-          json['dateTime']['day'],
-          json['dateTime']['hour'],
-          json['dateTime']['minute'],
-        ),
-        joiningFee: json['joiningFee'],
-        isOver: json['isOver'],
-        grandPricesOrder: grandPricesOrder,
-        isWonGrandPricePicked: json['isWonGrandPricePicked'],
-        grandPricesGridId: json['grandPricesGridId'],
-        numberOfGrandPrices: json["numberOfGrandPrices"],
-        competitorsOrder: competitorsOrder,
-        isWonCompetitorGroupPicked: json['isWonCompetitorGroupPicked'],
-        competitorsGridId: json['competitorsGridId'],
-        competitionState:
-            Converter.toCompetitionState(json['competitionState']));
+      wonPrice: json['wonPrice'] != null
+          ? DrawGrandPrice.fromJson(json['wonPrice'])
+          : null,
+      wonGroup: json['wonGroup'] != null
+          ? Group.fromJson(json['wonGroup'])
+          : null,
+      pickingMultipleInSeconds: pickingMultipleInSeconds,
+      timeBetweenPricePickingAndGroupPicking:
+          timeBetweenPricePickingAndGroupPicking,
+      groupPickingStartTime: json['groupPickingStartTime'],
+      displayPeriodAfterWinners: json['displayPeriodAfterWinners'],
+      competitionId: json['competitionId'],
+      hostingAreaFK: json['hostingAreaFK'],
+      competitionTownOrInstitution: SupportedTownOrInstitution.fromJson(
+        json['competitionTownOrInstitution'],
+      ),
+      isLive: json['isLive'],
+      dateTime: DateTime(
+        json['dateTime']['year'] is int == false || json['dateTime']['year'] < 0
+            ? 0
+            : json['dateTime']['year'],
+        json['dateTime']['month'] is int == false ||
+                json['dateTime']['month'] < 0
+            ? 1
+            : json['dateTime']['month'],
+        json['dateTime']['day'] is int == false || json['dateTime']['day'] < 0
+            ? 1
+            : json['dateTime']['day'],
+        json['dateTime']['hour'] is int == false || json['dateTime']['hour'] < 0
+            ? 12
+            : json['dateTime']['hour'],
+        json['dateTime']['minute'] is int == false ||
+                json['dateTime']['minute'] < 0
+            ? 0
+            : json['dateTime']['minute'],
+      ),
+      joiningFee: json['joiningFee'],
+      isOver: json['isOver'],
+      grandPricesOrder: grandPricesOrder,
+      isWonGrandPricePicked: json['isWonGrandPricePicked'],
+      grandPricesGridId: json['grandPricesGridId'],
+      numberOfGrandPrices: json["numberOfGrandPrices"],
+      competitorsOrder: competitorsOrder,
+      isWonCompetitorGroupPicked: json['isWonCompetitorGroupPicked'],
+      competitorsGridId: json['competitorsGridId'],
+      competitionState: Converter.toCompetitionState(json['competitionState']),
+    );
   }
 
   void setIsOver(bool isOver) {

@@ -64,6 +64,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
       );
       final auth = FirebaseAuth.instance;
       await auth.signInWithCredential(credential);
+      clearCache();
 
       debug.log('Credentials Verified Successfully');
 
@@ -176,6 +177,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
       );
       final auth = FirebaseAuth.instance;
       await auth.signInWithCredential(credential);
+      clearCache();
 
       auth.currentUser!
           .getIdToken(true)

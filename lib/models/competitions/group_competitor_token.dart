@@ -23,7 +23,7 @@ class GroupCompetitorToken {
     return GroupCompetitorToken(
       groupCompetitorTokenId: json['groupCompetitorTokenId'],
       groupCompetitorsGridFK: json['groupCompetitorsGridFK'],
-      tokenIndex: json['tokenIndex'],
+      tokenIndex: json['tokenIndex'] is int == false ? -1 : json['tokenIndex'],
       isPointed: json['isPointed'],
       group: Group.fromJson(json['group']),
     );

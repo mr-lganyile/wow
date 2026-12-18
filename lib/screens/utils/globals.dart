@@ -17,6 +17,9 @@ import '../../models/users/abstract_user.dart';
 import '../../models/users/admin.dart';
 import '../../models/users/user.dart' as my;
 
+import 'package:flutter/painting.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+
 final firestore = FirebaseFirestore.instance;
 final functions = FirebaseFunctions.instance;
 final auth = FirebaseAuth.instance;
@@ -31,6 +34,19 @@ UserController userController = UserController.userController;
 
 double listTileText1FontSize = 14;
 double listTileText2FontSize = 14;
+
+Future<void> clearCache() async {
+  // Clear Image Memory Cache
+  PaintingBinding.instance.imageCache.clear();
+  PaintingBinding.instance.imageCache.clearLiveImages();
+
+  // Clear Disk Image Cache;
+  await DefaultCacheManager().emptyCache();
+}
+
+Future<void> clearDiskImageCache() async {
+  await DefaultCacheManager().emptyCache();
+}
 
 // Upload an image into a particular firebase storage bucket.
 Future<String> uploadResource(

@@ -67,12 +67,30 @@ class ActivationRequest implements Comparable<ActivationRequest> {
       voucherType: Converter.toVoucherType(json['voucherType']),
       requestDate: json['requestDate'] != null
           ? DateTime(
-              json['requestDate']['year'],
-              json['requestDate']['month'],
-              json['requestDate']['day'],
-              json['requestDate']['hour'],
-              json['requestDate']['minute'],
-              json['requestDate']['second'],
+              json['requestDate']['year'] is int == false ||
+                      json['requestDate']['year'] < 0
+                  ? 0
+                  : json['requestDate']['year'],
+              json['requestDate']['month'] is int == false ||
+                      json['requestDate']['month'] < 0
+                  ? 1
+                  : json['requestDate']['month'],
+              json['requestDate']['day'] is int == false ||
+                      json['requestDate']['day'] < 0
+                  ? 1
+                  : json['requestDate']['day'],
+              json['requestDate']['hour'] is int == false ||
+                      json['requestDate']['hour'] < 0
+                  ? 1
+                  : json['requestDate']['hour'],
+              json['requestDate']['minute'] is int == false ||
+                      json['requestDate']['minute'] < 0
+                  ? 0
+                  : json['requestDate']['minute'],
+              json['requestDate']['second'] is int == false ||
+                      json['requestDate']['second'] < 0
+                  ? 0
+                  : json['requestDate']['second'],
             )
           : null,
       requestDateTimestamp: json['requestDateTimestamp'],

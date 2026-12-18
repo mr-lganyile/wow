@@ -95,6 +95,7 @@ class UserController extends GetxController {
   void loginUserUsingObject(my.User user) {
     _currentlyLoggedInUser = Rx(user);
     auth.authStateChanges();
+    clearCache();
     languageController.setLanguage(
       Converter.toSupportedTownOrInstitution(
         user.area.sectionName,
@@ -104,6 +105,7 @@ class UserController extends GetxController {
 
   void logoutUser() async {
     await auth.signOut();
+    clearCache();
     _currentlyLoggedInUser = Rx(null);
   }
 

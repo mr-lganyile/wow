@@ -178,11 +178,13 @@ class AdminController extends GetxController {
   void loginAdminUsingObject(Admin admin) {
     _currentlyLoggedInAdmin = Rx(admin);
     auth.authStateChanges();
+    clearCache();
     languageController.setLanguage(admin.townOrInstitution);
   }
 
   void logoutAdmin() async {
     await auth.signOut();
+    clearCache();
     _currentlyLoggedInAdmin = Rx(null);
   }
 

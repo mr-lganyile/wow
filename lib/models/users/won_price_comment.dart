@@ -55,11 +55,26 @@ class WonPriceComment implements Comparable<WonPriceComment> {
     wonPriceSummaryFK: json['wonPriceSummaryFK'],
     message: json['message'],
     dateCreated: DateTime(
-      json['dateCreated']['year'],
-      json['dateCreated']['month'],
-      json['dateCreated']['day'],
-      json['dateCreated']['hour'],
-      json['dateCreated']['minute'],
+      json['dateCreated']['year'] is int == false ||
+              json['dateCreated']['year'] < 0
+          ? 0
+          : json['dateCreated']['year'],
+      json['dateCreated']['month'] is int == false ||
+              json['dateCreated']['month'] < 0
+          ? 1
+          : json['dateCreated']['month'],
+      json['dateCreated']['day'] is int == false ||
+              json['dateCreated']['day'] < 0
+          ? 1
+          : json['dateCreated']['day'],
+      json['dateCreated']['hour'] is int == false ||
+              json['dateCreated']['hour'] < 0
+          ? 12
+          : json['dateCreated']['hour'],
+      json['dateCreated']['minute'] is int == false ||
+              json['dateCreated']['minute'] < 0
+          ? 0
+          : json['dateCreated']['minute'],
     ),
     imageURL: json["imageURL"],
     username: json["username"],

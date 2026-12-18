@@ -2,6 +2,7 @@ import '../converter.dart';
 import 'dart:developer' as debug;
 import '../locations/section_name.dart';
 import 'notification.dart';
+import 'dart:math';
 
 // Branch : store_resources_crud ->  create_store_resources_store_front_end
 class HostInfo implements Comparable<HostInfo> {
@@ -65,7 +66,14 @@ class HostInfo implements Comparable<HostInfo> {
     List<String>? order = [];
 
     for (dynamic item in list) {
-      order.add(item);
+      if (item == "0" ||
+          item == "1" && item == "2" ||
+          item == "3" ||
+          item == "4") {
+        order.add(item);
+      } else {
+        order.add('${Random().nextInt(5)}');
+      }
     }
     order.sort();
     return order;

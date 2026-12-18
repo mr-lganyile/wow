@@ -76,11 +76,22 @@ class WonPriceSummary implements Comparable<WonPriceSummary> {
       wonGrandPriceImageURL:
           json['wonGrandPriceImageURL'], // wonGrandPriceImageURL
       wonDate: DateTime(
-        json['wonDate']['year'],
-        json['wonDate']['month'],
-        json['wonDate']['day'],
-        json['wonDate']['hour'],
-        json['wonDate']['minute'],
+        json['wonDate']['year'] is int == false || json['wonDate']['year'] < 0
+            ? 0
+            : json['wonDate']['year'],
+        json['wonDate']['month'] is int == false || json['wonDate']['month'] < 0
+            ? 1
+            : json['wonDate']['month'],
+        json['wonDate']['day'] is int == false || json['wonDate']['day'] < 0
+            ? 1
+            : json['wonDate']['day'],
+        json['wonDate']['hour'] is int == false || json['wonDate']['hour'] < 0
+            ? 12
+            : json['wonDate']['hour'],
+        json['wonDate']['minute'] is int == false ||
+                json['wonDate']['minute'] < 0
+            ? 0
+            : json['wonDate']['minute'],
       ), // wonDate
       groupSpecificArea:
           // ignore: prefer_if_null_operators
